@@ -7,10 +7,12 @@ import { FlatList, Pressable, StyleSheet, View, useWindowDimensions } from "reac
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { Icon } from "@/components/Icon";
+import { Bone, SkeletonPulse } from "@/components/Skeleton";
 import { Text } from "@/components/ui/Text";
 import { dramas, type Drama } from "@/lib/dramas";
 import { tick } from "@/lib/haptics";
 import { readable } from "@/lib/layout";
+import { useLoaded } from "@/lib/loading";
 import { toggleFavorite, useAppState } from "@/lib/store";
 import { useTabBarOverlap } from "@/lib/tabs";
 import { space, useThemeColors } from "@/lib/theme";
@@ -26,12 +28,14 @@ export default function ForYouScreen() {
   const window = useWindowDimensions();
   const [height, setHeight] = useState(window.height);
   const { favorites, history } = useAppState();
+  const loaded = useLoaded("for-you");
 
   return (
     <View className="flex-1 bg-background" onLayout={(e) => setHeight(e.nativeEvent.layout.height)}>
       {focused ? <StatusBar style="light" /> : null}
+      {loaded ? null : <ForYouBones bottom={overlap + space.inset} />}
       <FlatList
-        data={feed}
+        data={loaded ? feed : []}
         keyExtractor={(d) => d.id}
         pagingEnabled
         contentInsetAdjustmentBehavior="never"
@@ -101,5 +105,24 @@ export default function ForYouScreen() {
         </Text>
       </View>
     </View>
+  );
+}
+
+function ForYouBones({ bottom }: { bottom: number }) {
+  return (
+    <SkeletonPulse style={[StyleSheet.absoluteFill, { justifyContent: "flex-end", paddingBottom: bottom }]}>
+      <View style={{ ...readable, paddingHorizontal: space.margin, gap: space.item }}>
+        <Bone width="36%" height={12} round={6} />
+        <Bone width="70%" height={28} round={10} />
+        <Bone width="100%" height={13} round={6} />
+        <Bone width="92%" height={13} round={6} />
+        <Bone width="60%" height={13} round={6} />
+        <View style={{ flexDirection: "row", gap: space.item, marginTop: space.stack }}>
+          <Bone height={50} round={25} style={{ flex: 1 }} />
+          <Bone width={50} height={50} round={25} />
+          <Bone width={50} height={50} round={25} />
+        </View>
+      </View>
+    </SkeletonPulse>
   );
 }

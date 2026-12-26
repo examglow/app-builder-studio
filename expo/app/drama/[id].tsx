@@ -6,6 +6,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { Icon } from "@/components/Icon";
 import { EmptyState } from "@/components/native";
+import { Bone, SkeletonPulse } from "@/components/Skeleton";
 import { Text } from "@/components/ui/Text";
 import { useToast } from "@/components/ui/Toast";
 import { ZoomTarget } from "@/components/ui/ZoomLink";
@@ -13,6 +14,7 @@ import { EPISODE_COST, canWatch } from "@/lib/coins";
 import { getDrama } from "@/lib/dramas";
 import { success, tick } from "@/lib/haptics";
 import { READABLE_WIDTH, readable } from "@/lib/layout";
+import { useLoaded } from "@/lib/loading";
 import { getAppState, restore, toggleFavorite, unlock, useAppState } from "@/lib/store";
 import { radius, space, useThemeColors } from "@/lib/theme";
 
@@ -27,6 +29,7 @@ export default function DramaScreen() {
   const toast = useToast();
   const { width, height } = useWindowDimensions();
   const state = useAppState();
+  const loaded = useLoaded("drama");
 
   if (!drama) {
     return (
@@ -35,6 +38,8 @@ export default function DramaScreen() {
       </View>
     );
   }
+
+  if (!loaded) return <DramaBones heroHeight={Math.min(Math.round(height * 0.56), 560)} />;
 
   const last = state.history[drama.id]?.episode;
   const saved = state.favorites.includes(drama.id);
@@ -134,5 +139,35 @@ export default function DramaScreen() {
         </View>
       </View>
     </ScrollView>
+  );
+}
+
+function DramaBones({ heroHeight }: { heroHeight: number }) {
+  return (
+    <View className="flex-1 bg-background">
+      <ZoomTarget style={{ height: heroHeight }}>
+        <SkeletonPulse style={{ flex: 1 }}>
+          <Bone width="100%" height="100%" round={0} />
+        </SkeletonPulse>
+      </ZoomTarget>
+      <SkeletonPulse style={{ ...readable, paddingHorizontal: space.margin, paddingTop: space.inset, gap: space.item }}>
+        <Bone width="34%" height={12} round={6} />
+        <Bone width="66%" height={28} round={10} />
+        <Bone width="100%" height={13} round={6} />
+        <Bone width="74%" height={13} round={6} />
+        <View style={{ flexDirection: "row", gap: space.item, marginTop: space.stack }}>
+          <Bone height={50} round={25} style={{ flex: 1 }} />
+          <Bone width={50} height={50} round={25} />
+        </View>
+        <Bone width="30%" height={22} round={8} style={{ marginTop: space.inset }} />
+        {[0, 1].map((row) => (
+          <View key={row} style={{ flexDirection: "row", gap: GAP }}>
+            {Array.from({ length: PER_ROW }, (_, i) => (
+              <Bone key={i} height={46} style={{ flex: 1 }} />
+            ))}
+          </View>
+        ))}
+      </SkeletonPulse>
+    </View>
   );
 }

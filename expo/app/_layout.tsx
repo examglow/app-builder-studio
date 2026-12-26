@@ -5,10 +5,10 @@ import { DMSans_400Regular, DMSans_500Medium, DMSans_700Bold } from "@expo-googl
 import { Oswald_700Bold } from "@expo-google-fonts/oswald";
 import Constants from "expo-constants";
 import { useFonts } from "expo-font";
-import { Stack, ThemeProvider } from "expo-router";
+import { router, Stack, ThemeProvider } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { colorScheme } from "nativewind";
-import { useLayoutEffect } from "react";
+import { useCallback, useEffect, useLayoutEffect, useState } from "react";
 import { Platform } from "react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 
@@ -18,10 +18,12 @@ import { LovablePreviewTextSelection } from "../components/lovable-preview-text-
 import { LovableSimulatorGuard } from "../components/lovable-simulator-guard";
 import { platformStackOptions } from "../components/native/stackOptions";
 import { OSBridge } from "../components/os/OSBridge";
+import { Splash } from "../components/Splash";
 import { ExpandHost } from "../components/ui/ExpandCard";
 import { ReduceMotionSync, useEntranceReady } from "../lib/motion";
 import { navigationThemes, useAppColorScheme, useThemeColors } from "../lib/theme";
 import { ToastHost } from "../components/ui/Toast";
+import { useAppState, useHydrated } from "../lib/store";
 
 // Only Quick view has a document; the phone's type check has no DOM types.
 declare const document: {
@@ -75,6 +77,19 @@ export default function RootLayout() {
     document.documentElement.classList.toggle("dark", scheme === "dark");
   }, [scheme]);
 
+  const shellReady = entranceReady && fontsReady;
+  const hydrated = useHydrated();
+  const { onboarded } = useAppState();
+  const [splashGone, setSplashGone] = useState(false);
+  const hideSplash = useCallback(() => setSplashGone(true), []);
+
+  // A first launch opens on the introduction, swapped in under the opening title so Home never flashes first.
+  useEffect(() => {
+    if (shellReady && hydrated && !onboarded) router.replace("/onboarding");
+    // Only the first read of the saved state decides this; finishing the introduction must not send anyone back.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [shellReady, hydrated]);
+
   // A few milliseconds on Android and web, while storage answers which screens have had their entrance.
   if (!entranceReady || !fontsReady) return null;
 
@@ -104,6 +119,8 @@ export default function RootLayout() {
                     }}
                   >
                     <Stack.Screen name="(tabs)" />
+                    <Stack.Screen name="onboarding" options={{ gestureEnabled: false, animation: "none" }} />
+                    <Stack.Screen name="sign-up" />
                     <Stack.Screen name="drama/[id]" />
                     <Stack.Screen name="watch/[id]" />
                     <Stack.Screen name="search" options={{ headerShown: true, title: "Search" }} />
@@ -112,6 +129,7 @@ export default function RootLayout() {
                   </Stack>
                 </ExpandHost>
                 <ToastHost />
+                {splashGone ? null : <Splash ready={hydrated} onHidden={hideSplash} />}
               </ThemeProvider>
             </LovableSimulatorGuard>
           </LovablePreviewSafeArea>

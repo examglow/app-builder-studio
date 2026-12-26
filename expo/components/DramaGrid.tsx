@@ -6,6 +6,7 @@ import { READABLE_WIDTH } from "@/lib/layout";
 import { space } from "@/lib/theme";
 
 import { PosterCard } from "./PosterCard";
+import { PosterGridBone, SkeletonPulse } from "./Skeleton";
 
 type Props = {
   data: Drama[];
@@ -14,10 +15,12 @@ type Props = {
   empty?: ReactElement;
   paddingTop?: number;
   paddingBottom?: number;
+  /** Draws poster placeholders in place of the list while the dramas load. */
+  loading?: boolean;
 };
 
 /** Posters two across (more on a wide screen); the list owns the screen's scrolling. */
-export function DramaGrid({ data, note, header, empty, paddingTop = 0, paddingBottom = 0 }: Props) {
+export function DramaGrid({ data, note, header, empty, paddingTop = 0, paddingBottom = 0, loading = false }: Props) {
   const { width } = useWindowDimensions();
   const columns = width >= READABLE_WIDTH ? 4 : 2;
   const cell = (Math.min(width, 900) - space.margin * 2 - space.item * (columns - 1)) / columns;
@@ -26,7 +29,7 @@ export function DramaGrid({ data, note, header, empty, paddingTop = 0, paddingBo
       key={columns}
       className="flex-1 bg-background"
       contentInsetAdjustmentBehavior="automatic"
-      data={data}
+      data={loading ? [] : data}
       numColumns={columns}
       keyExtractor={(d) => d.id}
       renderItem={({ item }) => (
@@ -36,7 +39,15 @@ export function DramaGrid({ data, note, header, empty, paddingTop = 0, paddingBo
       )}
       columnWrapperStyle={{ gap: space.item }}
       ListHeaderComponent={header}
-      ListEmptyComponent={empty}
+      ListEmptyComponent={
+        loading ? (
+          <SkeletonPulse>
+            <PosterGridBone />
+          </SkeletonPulse>
+        ) : (
+          empty
+        )
+      }
       showsVerticalScrollIndicator={false}
       contentContainerStyle={{
         flexGrow: 1,

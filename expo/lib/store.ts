@@ -12,6 +12,10 @@ export type AppState = Wallet & {
   exampleHistory: boolean;
   /** Episodes opened today, for the daily watch task. */
   today: { day: string; watched: number; claimed: boolean };
+  /** True once the first-launch introduction has been finished or skipped. */
+  onboarded: boolean;
+  /** The display name typed on the sign-up screen, kept on this phone; empty for a guest. */
+  name: string;
 };
 
 const HOUR = 3_600_000;
@@ -33,6 +37,8 @@ const initial: AppState = {
   },
   exampleHistory: true,
   today: { day: dayKey(new Date(now)), watched: 1, claimed: false },
+  onboarded: false,
+  name: "",
 };
 
 const KEY = "shortflix.state.v1";
@@ -45,13 +51,33 @@ function set(next: AppState) {
   AsyncStorage.setItem(KEY, JSON.stringify(next)).catch(() => {});
 }
 
+// False until the saved state has been read from the phone, so nothing decides on defaults too early.
+let hydrated = false;
+
 AsyncStorage.getItem(KEY)
   .then((raw) => {
-    if (!raw) return;
-    state = { ...initial, ...(JSON.parse(raw) as Partial<AppState>) };
-    for (const notify of listeners) notify();
+    if (raw) state = { ...initial, ...(JSON.parse(raw) as Partial<AppState>) };
   })
-  .catch(() => {});
+  .catch(() => {})
+  .finally(() => {
+    hydrated = true;
+    for (const notify of listeners) notify();
+  });
+
+const readHydrated = () => hydrated;
+
+/** Whether the saved state has been read from the phone yet. */
+export function useHydrated(): boolean {
+  return useSyncExternalStore(subscribe, readHydrated, readHydrated);
+}
+
+export function setName(name: string) {
+  set({ ...state, name });
+}
+
+export function finishOnboarding() {
+  if (!state.onboarded) set({ ...state, onboarded: true });
+}
 
 function subscribe(notify: () => void) {
   listeners.add(notify);

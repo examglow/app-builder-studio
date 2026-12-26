@@ -1,11 +1,13 @@
 import { Pressable, ScrollView, View } from "react-native";
 
 import { Icon } from "@/components/Icon";
+import { Bone, SkeletonPulse } from "@/components/Skeleton";
 import { Text } from "@/components/ui/Text";
 import { useToast } from "@/components/ui/Toast";
 import { CHECK_IN_REWARD, EPISODE_COST, WATCH_TASK_GOAL, WATCH_TASK_REWARD, checkedInToday, dayKey } from "@/lib/coins";
 import { success } from "@/lib/haptics";
 import { readable } from "@/lib/layout";
+import { useLoaded } from "@/lib/loading";
 import { claimCheckIn, claimWatchTask, useAppState, watchTask } from "@/lib/store";
 import { useTabPadding } from "@/lib/tabs";
 import { radius, space, useThemeColors } from "@/lib/theme";
@@ -25,6 +27,7 @@ export default function CoinsScreen() {
   // Days of this week's run already collected, and the one waiting today.
   const collected = done ? ((running - 1) % 7) + 1 : running % 7;
   const task = watchTask(state);
+  const loaded = useLoaded("coins");
 
   return (
     <ScrollView
@@ -36,6 +39,8 @@ export default function CoinsScreen() {
       <Text variant="title" accessibilityRole="header">
         Get Coins
       </Text>
+      {loaded ? (
+        <>
 
       <View accessible accessibilityLabel={`${state.coins} coins`} style={{ marginTop: space.group, flexDirection: "row", alignItems: "center", gap: space.item }}>
         <Icon sf="dollarsign.circle.fill" android="paid" size={44} color={c.primary} />
@@ -122,6 +127,38 @@ export default function CoinsScreen() {
           </Text>
         </Pressable>
       </View>
+        </>
+      ) : (
+        <CoinsBones />
+      )}
     </ScrollView>
+  );
+}
+
+function CoinsBones() {
+  return (
+    <SkeletonPulse style={{ marginTop: space.group }}>
+      <View style={{ flexDirection: "row", alignItems: "center", gap: space.item }}>
+        <Bone width={44} height={44} round={22} />
+        <Bone width={150} height={64} round={radius.control} />
+      </View>
+      <Bone width="78%" height={12} round={6} style={{ marginTop: space.item }} />
+      <Bone width="44%" height={22} round={8} style={{ marginTop: space.pause }} />
+      <View style={{ flexDirection: "row", gap: 6, marginTop: space.item }}>
+        {DAYS.map((day) => (
+          <Bone key={day} height={64} style={{ flex: 1 }} />
+        ))}
+      </View>
+      <Bone width="100%" height={50} round={25} style={{ marginTop: space.inset }} />
+      <Bone width="24%" height={22} round={8} style={{ marginTop: space.pause }} />
+      <View style={{ flexDirection: "row", alignItems: "center", gap: space.item, marginTop: space.inset }}>
+        <View style={{ flex: 1, gap: 8 }}>
+          <Bone width="56%" height={15} round={7} />
+          <Bone width="100%" height={6} round={3} />
+          <Bone width="34%" height={12} round={6} />
+        </View>
+        <Bone width={84} height={44} round={22} />
+      </View>
+    </SkeletonPulse>
   );
 }
