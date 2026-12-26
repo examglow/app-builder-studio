@@ -1,0 +1,37 @@
+{
+  "configVersion": 0,
+  "apple": {
+    "info": {
+      "en-US": {
+        "title": "ShortFlix: Short Dramas",
+        "subtitle": "Watch Trending Series & Episod",
+        "description": "Short dramas, ready whenever you have a spare minute.\n\nOpen the app and jump straight into what everyone is watching. The Trending Now row shows popular dramas, and Play Now starts an episode right away.\n\nFind your next story\nThe For You tab surfaces dramas picked to suit your taste. If you already know what you want, search by title and go straight to its episode list.\n\nPick up where you left off\nYour Watch History keeps track of what you have seen, so returning to a drama takes a single tap. Save the ones you love to Favorites and find them again later.\n\nEarn and use coins\nCollect coins with a daily check-in, and get more from the Coins tab when you want to keep watching.\n\nStay in the loop\nTurn on notifications to hear about new activity.\n\nNo account needed. Your history, favorites and coins are kept on your phone, so you can start watching as a guest.",
+        "keywords": [
+          "drama",
+          "tv",
+          "show",
+          "stream",
+          "video",
+          "binge",
+          "romance",
+          "mini",
+          "film",
+          "episode",
+          "entertainment",
+          "vertical",
+          "movies"
+        ],
+        "promoText": ""
+      }
+    }
+  },
+  "play": {
+    "info": {
+      "en-US": {
+        "title": "ShortFlix: Short Dramas",
+        "shortDescription": "Watch trending short dramas, save favorites and resume your episodes.",
+        "fullDescription": "ShortFlix brings short dramas to your phone so you can watch a story in the gaps of your day. Open it, tap Play Now, and you are into an episode within seconds.\n\nDiscover something new\nThe home screen highlights Trending Now, with a See all option to browse the full list. A For You tab suggests series to try next, and search lets you look up a drama by its title.\n\nWatch at your own pace\nEach drama has its own page with a full list of episodes. Your watch history is saved automatically, which makes it simple to resume a series after a break. When a series wins you over, add it to your favorites and it will be waiting in one place.\n\nCoins and daily rewards\nA daily check-in rewards you with coins. If you need more, the coins tab is where you can get them to unlock further episodes.\n\nNotifications\nAllow alerts if you want to be told when there is something new to see.\n\nSimple and private\nThere is no sign-up step. You can start as a guest, and your history, favorites and coin balance stay stored on the device you are using.\n\nIf you enjoy bingeing quick episodes, trying a new series or following a favorite story, this app keeps everything within easy reach."
+      }
+    }
+  }
+}
