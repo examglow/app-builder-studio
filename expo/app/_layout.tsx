@@ -1,7 +1,10 @@
 // Gesture handler must load before navigation modules (Expo Router requirement).
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import "../global.css";
+import { DMSans_400Regular, DMSans_500Medium, DMSans_700Bold } from "@expo-google-fonts/dm-sans";
+import { Oswald_700Bold } from "@expo-google-fonts/oswald";
 import Constants from "expo-constants";
+import { useFonts } from "expo-font";
 import { Stack, ThemeProvider } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { colorScheme } from "nativewind";
@@ -17,7 +20,7 @@ import { platformStackOptions } from "../components/native/stackOptions";
 import { OSBridge } from "../components/os/OSBridge";
 import { ExpandHost } from "../components/ui/ExpandCard";
 import { ReduceMotionSync, useEntranceReady } from "../lib/motion";
-import { navigationThemes, useAppColorScheme } from "../lib/theme";
+import { navigationThemes, useAppColorScheme, useThemeColors } from "../lib/theme";
 import { ToastHost } from "../components/ui/Toast";
 
 // Only Quick view has a document; the phone's type check has no DOM types.
@@ -56,7 +59,9 @@ export const unstable_settings = {
 
 export default function RootLayout() {
   const scheme = useAppColorScheme();
+  const colors = useThemeColors();
   const entranceReady = useEntranceReady();
+  const [fontsReady] = useFonts({ DMSans_400Regular, DMSans_500Medium, DMSans_700Bold, Oswald_700Bold });
 
   useLayoutEffect(() => {
     // Native applies app.json's userInterfaceStyle itself; on web nothing reads it, so seed NativeWind's store.
@@ -71,7 +76,7 @@ export default function RootLayout() {
   }, [scheme]);
 
   // A few milliseconds on Android and web, while storage answers which screens have had their entrance.
-  if (!entranceReady) return null;
+  if (!entranceReady || !fontsReady) return null;
 
   return (
     // Native gesture components need this root, and Expo Router does not provide it.
@@ -84,14 +89,27 @@ export default function RootLayout() {
                 <LovablePreviewTextSelection />
                 <ReduceMotionSync />
                 <OSBridge />
-                <StatusBar style="auto" />
+                <StatusBar style="light" />
                 <ExpandHost>
                   <Stack
                     screenOptions={{
                       headerShown: false,
                       ...platformStackOptions,
+                      headerTintColor: colors.foreground,
+                      headerTitleStyle: { color: colors.foreground, fontFamily: "DMSans_700Bold" },
+                      headerShadowVisible: false,
+                      headerBackButtonDisplayMode: "minimal",
+                      headerStyle: Platform.OS === "web" ? { backgroundColor: colors.background } : undefined,
+                      contentStyle: { backgroundColor: colors.background },
                     }}
-                  />
+                  >
+                    <Stack.Screen name="(tabs)" />
+                    <Stack.Screen name="drama/[id]" />
+                    <Stack.Screen name="watch/[id]" />
+                    <Stack.Screen name="search" options={{ headerShown: true, title: "Search" }} />
+                    <Stack.Screen name="notifications" options={{ headerShown: true, title: "Notifications" }} />
+                    <Stack.Screen name="browse/[kind]" options={{ headerShown: true, title: "" }} />
+                  </Stack>
                 </ExpandHost>
                 <ToastHost />
               </ThemeProvider>

@@ -1,13 +1,17 @@
 {
   "expo": {
-    "name": "App Builder Studio",
+    "name": "ShortFlix",
     "slug": "p8a4e7c022adf44c1929077b2ab92efab",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "automatic",
+    "userInterfaceStyle": "dark",
     "scheme": "p8a4e7c022adf44c1929077b2ab92efab",
-    "platforms": ["ios", "android", "web"],
+    "platforms": [
+      "ios",
+      "android",
+      "web"
+    ],
     "ios": {
       "supportsTablet": false,
       "requireFullScreen": true,

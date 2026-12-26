@@ -11,40 +11,25 @@ export const space = { inline: 4, stack: 8, item: 12, inset: 16, margin: 20, gro
 export const hairline = StyleSheet.hairlineWidth;
 
 // Hex mirror of the RGB channels in global.css — change a token in both places.
-export const palette = {
-  light: {
-    background: "#f2f2f7",
-    foreground: "#000000",
-    card: "#ffffff",
-    cardForeground: "#000000",
-    primary: "#0040dd",
+// A night cinema in the pocket: one ember lamp marks what plays next. Dark in both appearances.
+const night = {
+    background: "#0e0d12",
+    foreground: "#f7f5f2",
+    card: "#1b1a21",
+    cardForeground: "#f7f5f2",
+    primary: "#e84a12",
     primaryForeground: "#ffffff",
-    secondary: "#e5e5ea",
-    secondaryForeground: "#000000",
-    muted: "#e5e5ea",
-    mutedForeground: "#5c5c61",
-    destructive: "#d70015",
-    destructiveForeground: "#ffffff",
-    border: "#e7e7e8",
-    input: "#e5e5ea",
-  },
-  dark: {
-    background: "#000000",
-    foreground: "#ffffff",
-    card: "#1c1c1e",
-    cardForeground: "#ffffff",
-    primary: "#409cff",
-    primaryForeground: "#000000",
-    secondary: "#2c2c2e",
-    secondaryForeground: "#ffffff",
-    muted: "#2c2c2e",
-    mutedForeground: "#98989d",
+    secondary: "#26242d",
+    secondaryForeground: "#f7f5f2",
+    muted: "#26242d",
+    mutedForeground: "#a29fab",
     destructive: "#ff453a",
     destructiveForeground: "#000000",
-    border: "#38383a",
-    input: "#2c2c2e",
-  },
-} as const;
+    border: "#2c2a34",
+    input: "#26242d",
+  } as const;
+
+export const palette = { light: night, dark: night } as const;
 
 export type ColorScheme = keyof typeof palette;
 export type ThemeColors = (typeof palette)[ColorScheme];
