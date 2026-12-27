@@ -6,6 +6,9 @@
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "dark",
+    "splash": {
+      "backgroundColor": "#26262b"
+    },
     "scheme": "p8a4e7c022adf44c1929077b2ab92efab",
     "platforms": [
       "ios",
@@ -15,7 +18,10 @@
     "ios": {
       "supportsTablet": false,
       "requireFullScreen": true,
-      "bundleIdentifier": "app.appbuilderstudio.b2h6dx"
+      "bundleIdentifier": "app.appbuilderstudio.b2h6dx",
+      "splash": {
+        "backgroundColor": "#26262b"
+      }
     },
     "web": {
       "bundler": "metro",

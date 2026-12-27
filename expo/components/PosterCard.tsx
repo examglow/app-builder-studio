@@ -16,7 +16,7 @@ export function PosterCard({ drama, note }: { drama: Drama; note?: string }) {
   return (
     <ZoomLink
       href={{ pathname: "/drama/[id]", params: { id: drama.id } }}
-      accessibilityLabel={`${drama.title}, ${note ?? `${drama.free} episodes free`}`}
+      accessibilityLabel={`${drama.title}, ${note ?? drama.genre}`}
       menu={[{ title: saved ? "Remove from Favorites" : "Add to Favorites", onPress: () => toggleFavorite(drama.id) }]}
     >
       <View className="bg-card active:opacity-80" style={{ borderRadius: radius.poster, padding: INSET, borderWidth: 1, borderColor: `${c.foreground}0d` }}>
@@ -32,7 +32,7 @@ export function PosterCard({ drama, note }: { drama: Drama; note?: string }) {
             {drama.title}
           </Text>
           <Text variant="caption" numberOfLines={1} className="text-primary">
-            {note ?? `${drama.free} eps free`}
+            {note ?? drama.genre}
           </Text>
         </View>
       </View>

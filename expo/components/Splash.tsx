@@ -1,4 +1,3 @@
-import { LinearGradient } from "expo-linear-gradient";
 import { useEffect, useRef } from "react";
 import { Animated, Easing, StyleSheet } from "react-native";
 
@@ -38,7 +37,6 @@ export function Splash({ ready, onHidden }: { ready: boolean; onHidden: () => vo
         { backgroundColor: c.background, alignItems: "center", justifyContent: "center", opacity: leave.interpolate({ inputRange: [0, 1], outputRange: [1, 0] }) },
       ]}
     >
-      <LinearGradient colors={["#33262c", c.background]} locations={[0, 0.7]} style={StyleSheet.absoluteFill} />
       <Animated.View
         style={{
           opacity: enter,

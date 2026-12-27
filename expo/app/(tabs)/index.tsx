@@ -95,7 +95,7 @@ export default function HomeScreen() {
       <Animated.View entering={enter(0)} style={{ marginTop: space.inset, marginHorizontal: space.inset }}>
         <ZoomLink
           href={{ pathname: "/drama/[id]", params: { id: feature.id } }}
-          accessibilityLabel={`Play ${feature.title}, ${feature.free} episodes free`}
+          accessibilityLabel={`Play ${feature.title}`}
         >
           <View
             style={{
@@ -150,7 +150,7 @@ export default function HomeScreen() {
                 {feature.title}
               </Text>
               <Text variant="caption" className="text-foreground/80">
-                {feature.tagline} | {feature.free} episodes free
+                {feature.tagline}
               </Text>
             </View>
             <View

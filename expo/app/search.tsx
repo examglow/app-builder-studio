@@ -67,9 +67,6 @@ export default function SearchScreen() {
                   {item.title}
                 </Text>
                 <Text variant="caption">{item.genre}</Text>
-                <Text variant="caption" className="text-primary">
-                  {item.free} eps free
-                </Text>
               </View>
             </Pressable>
           </Link>

@@ -94,8 +94,9 @@ export default function RootLayout() {
   if (!entranceReady || !fontsReady) return null;
 
   return (
-    // Native gesture components need this root, and Expo Router does not provide it.
-    <GestureHandlerRootView style={{ flex: 1 }}>
+    // Native gesture components need this root, and it also grounds the whole window: the OS paints this color
+    // wherever React has not laid content yet, so no white flash survives a launch, a bounce or a screen change.
+    <GestureHandlerRootView style={{ flex: 1, backgroundColor: colors.background }}>
       <SafeAreaProvider>
         <LovablePreviewErrorReporter>
           <LovablePreviewSafeArea>
@@ -114,7 +115,7 @@ export default function RootLayout() {
                       headerTitleStyle: { color: colors.foreground, fontFamily: "DMSans_700Bold" },
                       headerShadowVisible: false,
                       headerBackButtonDisplayMode: "minimal",
-                      headerStyle: Platform.OS === "web" ? { backgroundColor: colors.background } : undefined,
+                      headerStyle: { backgroundColor: colors.background },
                       contentStyle: { backgroundColor: colors.background },
                     }}
                   >
