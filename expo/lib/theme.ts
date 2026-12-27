@@ -13,20 +13,20 @@ export const hairline = StyleSheet.hairlineWidth;
 // Hex mirror of the RGB channels in global.css — change a token in both places.
 // A night cinema in the pocket: one ember lamp marks what plays next. Dark in both appearances.
 const night = {
-    background: "#0e0d12",
+    background: "#26262b",
     foreground: "#f7f5f2",
-    card: "#1b1a21",
+    card: "#313038",
     cardForeground: "#f7f5f2",
     primary: "#e84a12",
     primaryForeground: "#ffffff",
-    secondary: "#26242d",
+    secondary: "#2d2c34",
     secondaryForeground: "#f7f5f2",
-    muted: "#26242d",
+    muted: "#2d2c34",
     mutedForeground: "#a29fab",
     destructive: "#ff453a",
     destructiveForeground: "#000000",
-    border: "#2c2a34",
-    input: "#26242d",
+    border: "#383640",
+    input: "#2d2c34",
   } as const;
 
 export const palette = { light: night, dark: night } as const;

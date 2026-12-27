@@ -6,37 +6,37 @@
    one dark auditorium ground in both appearances, one ember-orange lamp for what plays next. */
 @layer base {
   :root {
-    --background: 14 13 18;
+    --background: 38 38 43;
     --foreground: 247 245 242;
-    --card: 27 26 33;
+    --card: 49 48 56;
     --card-foreground: 247 245 242;
     --primary: 232 74 18;
     --primary-foreground: 255 255 255;
-    --secondary: 38 36 45;
+    --secondary: 45 44 52;
     --secondary-foreground: 247 245 242;
-    --muted: 38 36 45;
+    --muted: 45 44 52;
     --muted-foreground: 162 159 171;
     --destructive: 255 69 58;
     --destructive-foreground: 0 0 0;
-    --border: 44 42 52;
-    --input: 38 36 45;
+    --border: 56 54 64;
+    --input: 45 44 52;
   }
 
   .dark:root {
-    --background: 14 13 18;
+    --background: 38 38 43;
     --foreground: 247 245 242;
-    --card: 27 26 33;
+    --card: 49 48 56;
     --card-foreground: 247 245 242;
     --primary: 232 74 18;
     --primary-foreground: 255 255 255;
-    --secondary: 38 36 45;
+    --secondary: 45 44 52;
     --secondary-foreground: 247 245 242;
-    --muted: 38 36 45;
+    --muted: 45 44 52;
     --muted-foreground: 162 159 171;
     --destructive: 255 69 58;
     --destructive-foreground: 0 0 0;
-    --border: 44 42 52;
-    --input: 38 36 45;
+    --border: 56 54 64;
+    --input: 45 44 52;
   }
 }
 

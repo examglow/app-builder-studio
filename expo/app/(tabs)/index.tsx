@@ -1,7 +1,6 @@
 import { Image } from "expo-image";
 import { LinearGradient } from "expo-linear-gradient";
 import { Link } from "expo-router";
-import { useState } from "react";
 import {
   Pressable,
   ScrollView,
@@ -31,12 +30,7 @@ import { useAppState } from "@/lib/store";
 import { useTabPadding } from "@/lib/tabs";
 import { radius, space, useThemeColors } from "@/lib/theme";
 
-// The marquee panel: warm lamp light at the top cooling to slate, and how far it shows below the banner.
-const PANEL_TOP = "#33262c";
-const PANEL_BOTTOM = "#242838";
-const PANEL_LIP = 12;
-
-const featured = byIds(featuredIds);
+const feature = byIds(featuredIds)[0];
 const trending = byIds(trendingIds);
 
 export default function HomeScreen() {
@@ -45,7 +39,6 @@ export default function HomeScreen() {
   const enter = useEntrance("home");
   const { width } = useWindowDimensions();
   const { history } = useAppState();
-  const [slide, setSlide] = useState(0);
   const bannerWidth = Math.min(width, READABLE_WIDTH) - space.inset * 2;
   const continuing = Object.entries(history)
     .sort((a, b) => b[1].at - a[1].at)
@@ -64,179 +57,116 @@ export default function HomeScreen() {
         paddingBottom: pad.bottom + space.group,
       }}
     >
-      {/* The marquee: the name and tonight's feature sit on one lit panel that runs up behind the status bar. */}
-      <View style={{ paddingBottom: PANEL_LIP }}>
-        <View
-          pointerEvents="none"
-          style={{
-            position: "absolute",
-            left: 0,
-            right: 0,
-            top: -800,
-            height: 800,
-            backgroundColor: PANEL_TOP,
-          }}
-        />
-        <LinearGradient
-          pointerEvents="none"
-          colors={[PANEL_TOP, PANEL_BOTTOM]}
-          style={{
-            position: "absolute",
-            left: 0,
-            right: 0,
-            top: 0,
-            bottom: 0,
-            borderBottomLeftRadius: radius.card + PANEL_LIP,
-            borderBottomRightRadius: radius.card + PANEL_LIP,
-          }}
-        />
-        <View className="flex-row items-center justify-between px-inset">
-          <Wordmark />
-          <View className="flex-row gap-item">
-            <Link href="/search" asChild>
-              <Pressable
-                accessibilityRole="button"
-                accessibilityLabel="Search"
-                className="h-[46px] w-[46px] items-center justify-center rounded-full active:opacity-70"
-                style={{ backgroundColor: `${c.foreground}1a` }}
-              >
-                <Icon sf="magnifyingglass" size={22} color={c.foreground} />
-              </Pressable>
-            </Link>
-            <Link href="/notifications" asChild>
-              <Pressable
-                accessibilityRole="button"
-                accessibilityLabel={`Notifications, ${unreadCount} new`}
-                className="h-[46px] w-[46px] items-center justify-center rounded-full active:opacity-70"
-                style={{ backgroundColor: `${c.foreground}1a` }}
-              >
-                <Icon sf="bell" size={22} color={c.foreground} />
-                <View className="absolute -right-1 -top-1 min-w-[20px] items-center rounded-full bg-primary px-[5px]">
-                  <Text
-                    weight="bold"
-                    className="text-[11px] leading-[18px] text-primary-foreground"
-                  >
-                    {unreadCount}
-                  </Text>
-                </View>
-              </Pressable>
-            </Link>
-          </View>
-        </View>
-
-        <Animated.View entering={enter(0)} style={{ marginTop: space.inset }}>
-          <Shelf
-            inset={space.inset}
-            data={featured}
-            keyExtractor={(d) => d.id}
-            itemWidth={bannerWidth}
-            onIndexChange={setSlide}
-            accessibilityLabel="Featured dramas"
-            renderItem={(drama) => (
-              <ZoomLink
-                href={{ pathname: "/drama/[id]", params: { id: drama.id } }}
-                accessibilityLabel={`Play ${drama.title}, ${drama.free} episodes free`}
-              >
-                <View
-                  style={{
-                    height: Math.round(bannerWidth * 0.54),
-                    borderRadius: radius.card,
-                    overflow: "hidden",
-                    backgroundColor: c.card,
-                  }}
+      <View className="flex-row items-center justify-between px-inset">
+        <Wordmark />
+        <View className="flex-row gap-item">
+          <Link href="/search" asChild>
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel="Search"
+              className="h-[46px] w-[46px] items-center justify-center rounded-full active:opacity-70"
+              style={{ backgroundColor: `${c.foreground}12` }}
+            >
+              <Icon sf="magnifyingglass" size={22} color={c.foreground} />
+            </Pressable>
+          </Link>
+          <Link href="/notifications" asChild>
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel={`Notifications, ${unreadCount} new`}
+              className="h-[46px] w-[46px] items-center justify-center rounded-full active:opacity-70"
+              style={{ backgroundColor: `${c.foreground}12` }}
+            >
+              <Icon sf="bell" size={22} color={c.foreground} />
+              <View className="absolute -right-1 -top-1 min-w-[20px] items-center rounded-full bg-primary px-[5px]">
+                <Text
+                  weight="bold"
+                  className="text-[11px] leading-[18px] text-primary-foreground"
                 >
-                  <Image
-                    source={drama.wide ?? drama.poster}
-                    contentFit="cover"
-                    contentPosition="top"
-                    transition={200}
-                    style={{ flex: 1 }}
-                  />
-                  <LinearGradient
-                    colors={[`${c.background}00`, `${c.background}e6`]}
-                    style={{
-                      position: "absolute",
-                      left: 0,
-                      right: 0,
-                      bottom: 0,
-                      height: "62%",
-                    }}
-                  />
-                  <View
-                    style={{
-                      position: "absolute",
-                      left: 0,
-                      right: 0,
-                      bottom: 34,
-                      alignItems: "center",
-                      gap: 6,
-                    }}
-                  >
-                    <View
-                      className="flex-row items-center gap-stack rounded-full px-inset"
-                      style={{
-                        minHeight: 36,
-                        backgroundColor: `${c.background}99`,
-                        borderWidth: 1,
-                        borderColor: `${c.foreground}33`,
-                      }}
-                    >
-                      <Icon
-                        sf="play.circle.fill"
-                        size={20}
-                        color={c.foreground}
-                      />
-                      <Text
-                        weight="medium"
-                        className="text-[15px] leading-[20px]"
-                      >
-                        Play Now
-                      </Text>
-                    </View>
-                    <Text
-                      weight="medium"
-                      className="text-[17px] leading-[22px]"
-                    >
-                      {drama.title}
-                    </Text>
-                    <Text variant="caption" className="text-foreground/80">
-                      {drama.tagline} | {drama.free} episodes free
-                    </Text>
-                  </View>
-                  <View
-                    pointerEvents="none"
-                    style={[
-                      StyleSheet.absoluteFill,
-                      {
-                        borderRadius: radius.card,
-                        borderWidth: 1,
-                        borderColor: `${c.foreground}2e`,
-                      },
-                    ]}
-                  />
-                </View>
-              </ZoomLink>
-            )}
-          />
-          <View
-            pointerEvents="none"
-            className="absolute bottom-[14px] flex-row gap-[6px]"
-            style={{ left: space.inset + 18 }}
-          >
-            {featured.map((d, i) => (
-              <View
-                key={d.id}
-                className="h-[6px] rounded-full"
-                style={{
-                  width: i === slide ? 16 : 6,
-                  backgroundColor:
-                    i === slide ? c.foreground : `${c.foreground}59`,
-                }}
-              />
-            ))}
-          </View>
-        </Animated.View>
+                  {unreadCount}
+                </Text>
+              </View>
+            </Pressable>
+          </Link>
+        </View>
       </View>
+
+      {/* Tonight's feature: one fixed card, no carousel. */}
+      <Animated.View entering={enter(0)} style={{ marginTop: space.inset, marginHorizontal: space.inset }}>
+        <ZoomLink
+          href={{ pathname: "/drama/[id]", params: { id: feature.id } }}
+          accessibilityLabel={`Play ${feature.title}, ${feature.free} episodes free`}
+        >
+          <View
+            style={{
+              height: Math.round(bannerWidth * 0.54),
+              borderRadius: radius.card,
+              overflow: "hidden",
+              backgroundColor: c.card,
+            }}
+          >
+            <Image
+              source={feature.wide ?? feature.poster}
+              contentFit="cover"
+              contentPosition="top"
+              transition={200}
+              style={{ flex: 1 }}
+            />
+            <LinearGradient
+              colors={[`${c.background}00`, `${c.background}e6`]}
+              style={{
+                position: "absolute",
+                left: 0,
+                right: 0,
+                bottom: 0,
+                height: "62%",
+              }}
+            />
+            <View
+              style={{
+                position: "absolute",
+                left: 0,
+                right: 0,
+                bottom: 34,
+                alignItems: "center",
+                gap: 6,
+              }}
+            >
+              <View
+                className="flex-row items-center gap-stack rounded-full px-inset"
+                style={{
+                  minHeight: 36,
+                  backgroundColor: `${c.background}99`,
+                  borderWidth: 1,
+                  borderColor: `${c.foreground}33`,
+                }}
+              >
+                <Icon sf="play.circle.fill" size={20} color={c.foreground} />
+                <Text weight="medium" className="text-[15px] leading-[20px]">
+                  Play Now
+                </Text>
+              </View>
+              <Text weight="medium" className="text-[17px] leading-[22px]">
+                {feature.title}
+              </Text>
+              <Text variant="caption" className="text-foreground/80">
+                {feature.tagline} | {feature.free} episodes free
+              </Text>
+            </View>
+            <View
+              pointerEvents="none"
+              style={[
+                StyleSheet.absoluteFill,
+                {
+                  borderRadius: radius.card,
+                  borderWidth: 1,
+                  borderColor: `${c.foreground}2e`,
+                },
+              ]}
+            />
+          </View>
+        </ZoomLink>
+      </Animated.View>
 
       <Animated.View entering={enter(1)}>
         <SectionTitle title="Trending Now" kind="trending" />

@@ -78,7 +78,7 @@ export default function ForYouScreen() {
                         toggleFavorite(item.id);
                       }}
                       className="h-[50px] w-[50px] items-center justify-center rounded-full active:opacity-70"
-                      style={{ backgroundColor: `${c.foreground}24` }}
+                      style={{ backgroundColor: `${c.foreground}1c` }}
                     >
                       <Icon sf={saved ? "bookmark.fill" : "bookmark"} size={22} color={saved ? c.primary : c.foreground} />
                     </Pressable>
@@ -87,7 +87,7 @@ export default function ForYouScreen() {
                       accessibilityLabel={`All episodes of ${item.title}`}
                       onPress={() => router.push({ pathname: "/drama/[id]", params: { id: item.id } })}
                       className="h-[50px] w-[50px] items-center justify-center rounded-full active:opacity-70"
-                      style={{ backgroundColor: `${c.foreground}24` }}
+                      style={{ backgroundColor: `${c.foreground}1c` }}
                     >
                       <Icon sf="list.bullet" size={22} color={c.foreground} />
                     </Pressable>
