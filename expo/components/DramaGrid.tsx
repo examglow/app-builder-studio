@@ -10,7 +10,6 @@ import { PosterGridBone, SkeletonPulse } from "./Skeleton";
 
 type Props = {
   data: Drama[];
-  note?: (drama: Drama) => string | undefined;
   header?: ReactElement;
   empty?: ReactElement;
   paddingTop?: number;
@@ -20,7 +19,7 @@ type Props = {
 };
 
 /** Posters two across (more on a wide screen); the list owns the screen's scrolling. */
-export function DramaGrid({ data, note, header, empty, paddingTop = 0, paddingBottom = 0, loading = false }: Props) {
+export function DramaGrid({ data, header, empty, paddingTop = 0, paddingBottom = 0, loading = false }: Props) {
   const { width } = useWindowDimensions();
   const columns = width >= READABLE_WIDTH ? 4 : 2;
   const cell = (Math.min(width, 900) - space.margin * 2 - space.item * (columns - 1)) / columns;
@@ -34,7 +33,7 @@ export function DramaGrid({ data, note, header, empty, paddingTop = 0, paddingBo
       keyExtractor={(d) => d.id}
       renderItem={({ item }) => (
         <View style={{ width: cell }}>
-          <PosterCard drama={item} note={note?.(item)} />
+          <PosterCard drama={item} />
         </View>
       )}
       columnWrapperStyle={{ gap: space.item }}

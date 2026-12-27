@@ -1,7 +1,11 @@
+export type DramaType = "shorts" | "series";
+
 export type Drama = {
   id: string;
   title: string;
   genre: string;
+  /** The shelf this drama belongs to on the Home filter row. */
+  type: DramaType;
   tagline: string;
   synopsis: string;
   episodes: number;
@@ -18,6 +22,7 @@ export const dramas: Drama[] = [
     id: "ember-oath",
     title: "Ember Oath",
     genre: "Action",
+    type: "series",
     tagline: "Exclusive",
     synopsis: "Left for dead in a warehouse fire, an ex-enforcer has one night to find who lit the match before she finds him first.",
     episodes: 48,
@@ -30,6 +35,7 @@ export const dramas: Drama[] = [
     id: "vylanes-dean",
     title: "Vylanes & Dean",
     genre: "Office romance",
+    type: "shorts",
     tagline: "New episodes daily",
     synopsis: "Rival lawyers at the city's coldest firm are forced to share one case, one office and one very large secret.",
     episodes: 62,
@@ -41,6 +47,7 @@ export const dramas: Drama[] = [
     id: "love-and-secrets",
     title: "Love & Secrets",
     genre: "Romance",
+    type: "series",
     tagline: "Fan favourite",
     synopsis: "She came to the engagement party to congratulate her sister. She did not expect to recognise the groom.",
     episodes: 54,
@@ -52,6 +59,7 @@ export const dramas: Drama[] = [
     id: "midnight-heiress",
     title: "Midnight Heiress",
     genre: "Revenge",
+    type: "series",
     tagline: "Trending",
     synopsis: "Cut out of the will at the reading, Odile returns to the family house at midnight with a key nobody knew she had.",
     episodes: 40,
@@ -63,6 +71,7 @@ export const dramas: Drama[] = [
     id: "silent-bodyguard",
     title: "The Silent Bodyguard",
     genre: "Thriller",
+    type: "shorts",
     tagline: "Exclusive",
     synopsis: "He has protected the Arai family for twenty years without a word. Tonight he is the only one who knows who to fear.",
     episodes: 36,
@@ -74,6 +83,7 @@ export const dramas: Drama[] = [
     id: "deal-before-dawn",
     title: "A Deal Before Dawn",
     genre: "Contract marriage",
+    type: "series",
     tagline: "Just added",
     synopsis: "One signature, one year, no feelings. The contract was clear until the first sunrise they watched together.",
     episodes: 58,
@@ -85,6 +95,7 @@ export const dramas: Drama[] = [
     id: "crown-of-ash",
     title: "Crown of Ash",
     genre: "Historical",
+    type: "series",
     tagline: "Exclusive",
     synopsis: "The palace burned in a single night. The young queen who walked out of it carries a sword and a list of names.",
     episodes: 44,
@@ -96,6 +107,7 @@ export const dramas: Drama[] = [
     id: "second-chance-chef",
     title: "Second Chance Chef",
     genre: "Comedy",
+    type: "shorts",
     tagline: "Feel-good",
     synopsis: "Fired from a three-star kitchen, Tawan opens a night-market stall next to the critic who ended his career.",
     episodes: 30,

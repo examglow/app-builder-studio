@@ -1,6 +1,7 @@
 import { Image } from "expo-image";
 import { LinearGradient } from "expo-linear-gradient";
 import { Link } from "expo-router";
+import { useState } from "react";
 import {
   Pressable,
   ScrollView,
@@ -22,6 +23,7 @@ import {
   getDrama,
   trendingIds,
   type Drama,
+  type DramaType,
 } from "@/lib/dramas";
 import { READABLE_WIDTH } from "@/lib/layout";
 import { useEntrance } from "@/lib/motion";
@@ -33,19 +35,33 @@ import { radius, space, useThemeColors } from "@/lib/theme";
 const feature = byIds(featuredIds)[0];
 const trending = byIds(trendingIds);
 
+// The filter row under the name: "All" shows everything, the others one shelf of the catalogue.
+const categories = [
+  { key: "all", label: "All" },
+  { key: "shorts", label: "Shorts" },
+  { key: "series", label: "Series" },
+] as const;
+type Category = (typeof categories)[number]["key"];
+
+const isPicked = (drama: Drama, category: Category) =>
+  category === "all" || drama.type === (category as DramaType);
+
 export default function HomeScreen() {
   const c = useThemeColors();
   const pad = useTabPadding();
   const enter = useEntrance("home");
   const { width } = useWindowDimensions();
   const { history } = useAppState();
+  const [category, setCategory] = useState<Category>("all");
   const bannerWidth = Math.min(width, READABLE_WIDTH) - space.inset * 2;
   const continuing = Object.entries(history)
     .sort((a, b) => b[1].at - a[1].at)
     .map(([id, h]) => ({ drama: getDrama(id), episode: h.episode }))
     .filter(
       (h): h is { drama: Drama; episode: number } => h.drama !== undefined,
-    );
+    )
+    .filter((h) => isPicked(h.drama, category));
+  const shownTrending = trending.filter((d) => isPicked(d, category));
 
   return (
     <ScrollView
@@ -90,6 +106,40 @@ export default function HomeScreen() {
           </Link>
         </View>
       </View>
+
+      {/* The filter row: one line of shelves under the name, like a streaming app's categories. */}
+      <ScrollView
+        horizontal
+        showsHorizontalScrollIndicator={false}
+        contentContainerStyle={{
+          paddingHorizontal: space.inset,
+          gap: space.item,
+          marginTop: space.stack,
+        }}
+        accessibilityLabel="Categories"
+      >
+        {categories.map((cat) => {
+          const picked = cat.key === category;
+          return (
+            <Pressable
+              key={cat.key}
+              accessibilityRole="tab"
+              accessibilityState={{ selected: picked }}
+              onPress={() => setCategory(cat.key)}
+              className="min-h-[36px] items-center justify-center rounded-full px-inset active:opacity-70"
+              style={{ backgroundColor: picked ? c.primary : `${c.foreground}12` }}
+            >
+              <Text
+                weight="medium"
+                className="text-[14px] leading-[18px]"
+                style={{ color: picked ? c.primaryForeground : c.foreground }}
+              >
+                {cat.label}
+              </Text>
+            </Pressable>
+          );
+        })}
+      </ScrollView>
 
       {/* Tonight's feature: one fixed card, no carousel. */}
       <Animated.View entering={enter(0)} style={{ marginTop: space.inset, marginHorizontal: space.inset }}>
@@ -149,9 +199,6 @@ export default function HomeScreen() {
               <Text weight="medium" className="text-[17px] leading-[22px]">
                 {feature.title}
               </Text>
-              <Text variant="caption" className="text-foreground/80">
-                {feature.tagline}
-              </Text>
             </View>
             <View
               pointerEvents="none"
@@ -168,17 +215,19 @@ export default function HomeScreen() {
         </ZoomLink>
       </Animated.View>
 
-      <Animated.View entering={enter(1)}>
-        <SectionTitle title="Trending Now" kind="trending" />
-        <Shelf
-          data={trending}
-          keyExtractor={(d) => d.id}
-          itemWidth={136}
-          inset={space.inset}
-          accessibilityLabel="Trending now"
-          renderItem={(d) => <PosterCard drama={d} />}
-        />
-      </Animated.View>
+      {shownTrending.length > 0 ? (
+        <Animated.View entering={enter(1)}>
+          <SectionTitle title="Trending Now" kind="trending" />
+          <Shelf
+            data={shownTrending}
+            keyExtractor={(d) => d.id}
+            itemWidth={136}
+            inset={space.inset}
+            accessibilityLabel="Trending now"
+            renderItem={(d) => <PosterCard drama={d} />}
+          />
+        </Animated.View>
+      ) : null}
 
       {continuing.length > 0 ? (
         <Animated.View entering={enter(2)}>
@@ -189,12 +238,7 @@ export default function HomeScreen() {
             itemWidth={136}
             inset={space.inset}
             accessibilityLabel="Watch history"
-            renderItem={(h) => (
-              <PosterCard
-                drama={h.drama}
-                note={`Ep ${h.episode} of ${h.drama.episodes}`}
-              />
-            )}
+            renderItem={(h) => <PosterCard drama={h.drama} />}
           />
         </Animated.View>
       ) : null}

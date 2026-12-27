@@ -66,7 +66,6 @@ export default function SearchScreen() {
                 <Text weight="medium" numberOfLines={1}>
                   {item.title}
                 </Text>
-                <Text variant="caption">{item.genre}</Text>
               </View>
             </Pressable>
           </Link>

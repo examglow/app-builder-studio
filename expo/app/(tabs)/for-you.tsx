@@ -51,7 +51,7 @@ export default function ForYouScreen() {
               <View style={{ flex: 1, justifyContent: "flex-end", paddingBottom: overlap + space.inset }}>
                 <View style={{ ...readable, paddingHorizontal: space.margin, gap: space.stack }}>
                   <Text variant="caption" weight="medium" className="text-primary">
-                    {item.genre} · {item.views} views
+                    {item.type === "shorts" ? "Shorts" : "Series"} · {item.views} views
                   </Text>
                   <Text variant="title">{item.title}</Text>
                   <Text numberOfLines={3} className="text-[15px] leading-[21px] text-foreground/80">
